@@ -204,6 +204,9 @@ ul.ingredient-chips {
 }
 
 .error-summary a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 3px 0;
   color: inherit;
   text-decoration: underline;
 }
