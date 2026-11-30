@@ -392,3 +392,24 @@ El sistema de diseño es **dark mode** e incluye:
 > | `web-empleados/src/styles.css` | copia con 46 líneas propias añadidas |
 >
 > En la práctica hay **cuatro copias del design system** y el fichero de `web-shared` es código muerto. Al tocar un estilo común hay que replicarlo en las tres apps, o se desincronizan.
+
+---
+
+## Accesibilidad de formularios y tests de componentes
+
+El formulario de platos de `web-admin` (`dish-form`) sigue WCAG 2.2 AA y sirve de referencia:
+
+- Cada campo tiene un `<label for>`; las acciones son `<button>`/`<a>` nativos (nunca `div` con `(click)`); los botones solo con icono llevan `aria-label`.
+- Validación en cliente con errores por campo (`aria-invalid` + `aria-describedby` apuntando a un `<p class="field-error">` con icono y texto) y un resumen de errores (`#error-summary`) que recibe el foco al enviar.
+- Los cambios dinámicos (añadir/quitar elementos) se anuncian en una región `role="status"` y el foco nunca se pierde.
+- Foco visible con `:focus-visible` (outline de 3 px) y contraste ≥ 4.5:1 en textos y placeholders, definidos en el CSS del componente.
+
+`web-admin` tiene tests de componentes con Vitest (`@angular/build:unit-test`):
+
+```bash
+npm test -w @resttek/web-admin
+```
+
+La comprobación con axe y la demo en vídeo por teclado están en `scripts/playwright/` (ver su README).
+
+> **Deuda:** falta un enlace «saltar al contenido» en el layout (WCAG 2.4.1).
