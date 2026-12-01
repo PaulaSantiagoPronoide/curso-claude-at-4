@@ -5,3 +5,7 @@ dist
 .DS_Store
 .env
 .claude/settings.local.json
+
+# Worktrees de agentes e informes sensibles
+.claude/worktrees/
+tasks/informe-seguridad-api.md

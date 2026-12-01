@@ -28,6 +28,7 @@ Implementa la issue **#$ARGUMENTS** siguiendo el plan que está comentado en ell
    - Crea el **worktree principal** en `.claude/worktrees/issue-$ARGUMENTS` con `git worktree add .claude/worktrees/issue-$ARGUMENTS <rama>` (si ya existe, reutilízalo). Ejecuta `npm install` en él si hace falta.
    - Este worktree es el único desde el que se integra el código, se verifica todo y se genera la PR.
 6. **Reparte el trabajo.** Analiza el plan y decide si se divide en partes independientes (por ejemplo API y cada frontend).
+   - El plan ya viene dividido en `### Tareas por aplicación`: asigna **un agente por aplicación** afectada y respeta `### Orden de ejecución` (lanza en paralelo las independientes; espera a las que sean prerrequisito, como la API o `web-shared`).
    - Si basta un solo agente, implementa directamente en el worktree principal.
    - Si varios agentes van a trabajar en la misma issue, **cada agente tiene su propio worktree** (`.claude/worktrees/issue-$ARGUMENTS-<parte>`) con su propia rama (`issue-$ARGUMENTS-<parte>`) creada desde la rama principal de la issue. Los agentes nunca comparten worktree ni editan el worktree principal.
    - Asigna a cada agente un conjunto de ficheros/responsabilidades sin solapes, para minimizar conflictos. Cada agente commitea en su rama.

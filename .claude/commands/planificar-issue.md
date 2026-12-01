@@ -27,19 +27,39 @@ Planifica la issue **#$ARGUMENTS** y deja el plan como comentario en esa misma i
    ### Resumen
    <qué se va a hacer y por qué, en 2-3 líneas>
 
-   ### Archivos a crear o modificar
-   - `ruta/al/fichero` — qué cambia
+   ### Orden de ejecución
+   - <qué se puede hacer en paralelo y qué depende de qué; p. ej. "API primero (define el contrato); los frontends pueden ir en paralelo a partir de él", o "Todas las aplicaciones son independientes">
 
-   ### Pasos
-   1. ...
-   2. ...
+   ### Contrato entre aplicaciones
+   - <endpoints, payloads, nombres de campos (camelCase) y códigos de error que comparten API y frontends; "No aplica" si solo se toca una aplicación>
 
-   ### Tests
-   - <tests a añadir o actualizar; en la API, Vitest junto al código>
+   ### Tareas por aplicación
+
+   #### API (`packages/api`)
+   - [ ] Tarea 1 — ficheros a crear o modificar (`ruta/al/fichero`) y qué cambia
+   - [ ] Tests (Vitest junto al código)
+
+   #### web-admin (`packages/web-admin`)
+   - [ ] ...
+
+   #### web-empleados (`packages/web-empleados`)
+   - [ ] ...
+
+   #### web-clientes (`packages/web-clientes`)
+   - [ ] ...
+
+   #### web-shared (`packages/web-shared`)
+   - [ ] ...
 
    ### Riesgos y dudas
    - <puntos abiertos, o "Ninguno">
    ```
+
+   Reglas del plan:
+   - Incluye solo las secciones de aplicaciones afectadas; omite las demás.
+   - Cada aplicación debe poder implementarla un agente por su cuenta, en su propio worktree, sin editar ficheros de otra. Si una tarea toca varias aplicaciones, divídela y reparte los ficheros sin solapes.
+   - Si `web-shared` cambia, indícalo como tarea previa en "Orden de ejecución", porque los demás frontends la consumen.
+   - Cada tarea debe ser autosuficiente (ficheros, comportamiento esperado y tests), de modo que `/implementar-issue` pueda asignarla a un agente sin más contexto.
 
 6. Muestra el plan al usuario y pídele su visto bueno con `AskUserQuestion`. Si pide cambios, ajusta el plan y vuelve a preguntar.
 7. Con el ok, publícalo con `gh issue comment $ARGUMENTS --body-file <fichero>`. Escribe el cuerpo en un fichero temporal del scratchpad en lugar de pasarlo inline, para evitar problemas de escapado.
